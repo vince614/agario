@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>agar.io — recode</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #111418; }
+      #game { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+
+      #menu {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        background: radial-gradient(circle at 50% 40%, #1c2530, #0c0f13);
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #e8edf2;
+        z-index: 10;
+      }
+      #menu h1 { font-size: 56px; letter-spacing: 2px; font-weight: 800; }
+      #menu h1 span { color: #34c759; }
+      #menu p { color: #8b97a5; font-size: 14px; }
+      #nick {
+        width: 280px; padding: 14px 16px; font-size: 18px; border-radius: 10px;
+        border: 2px solid #2a3947; background: #161c23; color: #fff; outline: none;
+        text-align: center;
+      }
+      #nick:focus { border-color: #34c759; }
+      #play {
+        width: 280px; padding: 14px; font-size: 18px; font-weight: 700; border: none;
+        border-radius: 10px; background: #34c759; color: #06210f; cursor: pointer;
+      }
+      #play:hover { background: #2fb350; }
+      #play:disabled { background: #2a3947; color: #6b7785; cursor: default; }
+      .hidden { display: none !important; }
+
+      #pause {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(8, 11, 14, 0.6);
+        backdrop-filter: blur(3px);
+        font-family: system-ui, -apple-system, sans-serif;
+        color: #e8edf2;
+        z-index: 20;
+      }
+      #pause .panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 32px 40px;
+        background: #161c23;
+        border: 1px solid #2a3947;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      #pause h2 { font-size: 28px; font-weight: 800; }
+      #pause button {
+        width: 220px; padding: 12px; font-size: 16px; font-weight: 700; border: none;
+        border-radius: 10px; cursor: pointer;
+      }
+      #resume { background: #34c759; color: #06210f; }
+      #resume:hover { background: #2fb350; }
+      #quit { background: #2a3947; color: #e8edf2; }
+      #quit:hover { background: #344655; }
+      #pause p { color: #8b97a5; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="menu">
+      <h1>agar<span>.io</span></h1>
+      <input id="nick" type="text" maxlength="16" placeholder="Ton pseudo" autocomplete="off" />
+      <button id="play">Jouer</button>
+      <p>Souris : se deplacer &middot; Espace : split &middot; W : ejecter</p>
+    </div>
+    <div id="pause" class="hidden">
+      <div class="panel">
+        <h2>Pause</h2>
+        <button id="resume">Reprendre</button>
+        <button id="quit">Quitter</button>
+        <p>Echap pour reprendre</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
